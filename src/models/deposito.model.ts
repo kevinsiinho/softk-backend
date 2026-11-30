@@ -54,6 +54,12 @@ export class Deposito extends Entity {
   })
   valor!: number;
 
+
+  @property({
+    type: 'string',
+  })
+  urlImagen?: string;
+
   constructor(data?: Partial<Deposito>) {
     super(data);
   }
