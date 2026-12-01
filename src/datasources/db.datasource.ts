@@ -1,12 +1,23 @@
 import {inject, lifeCycleObserver, LifeCycleObserver} from '@loopback/core';
 import {juggler} from '@loopback/repository';
+import * as dotenv from 'dotenv';
+
+// En local carga las variables desde el archivo .env (que no se sube a git).
+// En Render no hay .env: la variable se define en el panel "Environment".
+dotenv.config({quiet: true});
+
+const mongoUrl = process.env.MONGODB_URL;
+if (!mongoUrl) {
+  throw new Error(
+    'Falta la variable de entorno MONGODB_URL con la cadena de conexión a MongoDB. ' +
+      'En local defínela en el archivo .env; en Render, en Environment.',
+  );
+}
 
 const config = {
   name: 'dbcuenta',
   connector: 'mongodb',
-  url: 'mongodb+srv://kevinsiinho:rosa1045@cluster0.ybjbrep.mongodb.net/dbcuenta?retryWrites=true&w=majority',
-  //url: 'mongodb://localhost:27017/dbcuenta',
-  host: 'cluster0.ybjbrep.mongodb.net',
+  url: mongoUrl,
   useNewUrlParser: true,
 };
 

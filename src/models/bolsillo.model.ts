@@ -75,11 +75,6 @@ export class Bolsillo extends Entity {
   })
   ocultarBolsillo?: boolean;
 
-
-  @property({
-    type: 'string',
-  })
-  UrlImagen?: string;
   constructor(data?: Partial<Bolsillo>) {
     super(data);
   }
