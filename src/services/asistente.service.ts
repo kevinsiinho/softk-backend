@@ -22,7 +22,7 @@ type GeminiResponse = {
   error?: {message?: string};
 };
 
-const GEMINI_MODEL = process.env.GEMINI_MODEL?.trim() || 'gemini-2.0-flash';
+const GEMINI_MODEL = process.env.GEMINI_MODEL?.trim() || 'gemini-3.8-flash';
 
 function postJson(
   urlString: string,
