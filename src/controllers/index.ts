@@ -7,3 +7,4 @@ export * from './diseno-tarjeta.controller';
 export * from './nota.controller';
 export * from './bolsillo.controller';
 export * from './deposito.controller';
+export * from './asistente.controller';
